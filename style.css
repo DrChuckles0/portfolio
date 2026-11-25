@@ -446,3 +446,9 @@ nav {
 .open{
     transform: translateY(-22%);
 }
+
+/* Give every menu item an equal-width slot so the centre label is truly centred */
+.menu li{
+    flex: 1;
+    text-align: center;
+}

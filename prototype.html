@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Prototype | Suraj Shrestha</title>
+    <meta name="description" content="Website and app prototype projects by Suraj Shrestha.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Six+Caps&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="logos.css">
+</head>
+<body>
+    <div class="wrap">
+
+        <header>
+            <nav>
+                <a href="#" class="hamburger hide-desktop">
+                    <img src="hamburger.svg" alt="Open menu">
+                </a>
+                <ul class="menu hide-mobile">
+                    <li id="L1" class="active"><a href="prototype.html" aria-current="page">Prototype</a></li>
+                    <li id="L2"><a href="logos.html">Logos</a></li>
+                    <li id="L0"><a href="index.html">Home</a></li>
+                    <li id="L3"><a href="social-media.html">Social Media</a></li>
+                    <li id="L4"><a href="brand-guidelines.html">Brand Guidelines</a></li>
+                </ul>
+                <ul class="dropdown hide-desktop">
+                    <li>
+                        <a href="#" class="hamburger-close">
+                            <img src="close.svg" alt="Close menu">
+                        </a>
+                    </li>
+                    <li id="L0"><a href="index.html">Home</a></li>
+                    <li id="L1" class="active"><a href="prototype.html" aria-current="page">Prototype</a></li>
+                    <li id="L2"><a href="logos.html">Logos</a></li>
+                    <li id="L3"><a href="social-media.html">Social Media</a></li>
+                    <li id="L4"><a href="brand-guidelines.html">Brand Guidelines</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <div class="herocontainer">
+                <p class="p1">WEBSITE<br>PROTOTYPE</p>
+                <p class="p2">UI/UX<br>DESIGN</p>
+            </div>
+        </main>
+
+    </div>
+
+    <section class="logo-page">
+
+        <div class="logo-intro">
+            <a href="index.html" class="back-link">&larr; Back to portfolio</a>
+        </div>
+
+        <div class="logo-section">
+            <p class="logo-tab">MY PROTOTYPES</p>
+
+            <div class="logo-grid">
+
+                <!-- Copy one <button class="logo-card"> block for each new item -->
+                <button class="logo-card" type="button">
+                    <span class="logo-tile"><img src="Protoype.png" alt="Portfolio project 1"></span>
+                    <span class="logo-name">Project name</span>
+                    <span class="logo-meta">Figma &middot; UI/UX design</span>
+                </button>
+
+                <button class="logo-card" type="button">
+                    <span class="logo-tile"><img src="portfolio-2.png" alt="Portfolio project 2"></span>
+                    <span class="logo-name">Project name</span>
+                    <span class="logo-meta">Figma &middot; UI/UX design</span>
+                </button>
+
+                <button class="logo-card" type="button">
+                    <span class="logo-tile"><img src="portfolio-3.png" alt="Portfolio project 3"></span>
+                    <span class="logo-name">Project name</span>
+                    <span class="logo-meta">Figma &middot; UI/UX design</span>
+                </button>
+
+                <button class="logo-card" type="button">
+                    <span class="logo-tile"><img src="portfolio-4.png" alt="Portfolio project 4"></span>
+                    <span class="logo-name">Project name</span>
+                    <span class="logo-meta">Figma &middot; UI/UX design</span>
+                </button>
+
+            </div>
+        </div>
+
+        <div class="logo-contact" id="contact">
+            <p class="logo-contact-title">Need a website or app designed?</p>
+            <p>Available for freelance and full-time opportunities.</p>
+            <a href="mailto:youremail@example.com" class="contact-btn">Email me</a>
+        </div>
+
+    </section>
+
+    <!-- Enlarged logo viewer -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button class="lightbox-close" type="button" aria-label="Close">&times;</button>
+        <img src="" alt="">
+    </div>
+
+    <script>
+        // Mobile menu
+        const menu = document.querySelector('.dropdown');
+        const menuBtn = document.querySelector('.hamburger');
+        const closeBtn = document.querySelector('.hamburger-close');
+
+        menuBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            menu.classList.add('open');
+        });
+        closeBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            menu.classList.remove('open');
+        });
+        document.querySelectorAll('.dropdown a').forEach(link => {
+            link.addEventListener('click', () => menu.classList.remove('open'));
+        });
+
+        // Logo viewer: click a logo to enlarge it
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = lightbox.querySelector('img');
+
+        document.querySelectorAll('.logo-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const img = card.querySelector('img');
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                lightbox.classList.add('show');
+                lightbox.setAttribute('aria-hidden', 'false');
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('show');
+            lightbox.setAttribute('aria-hidden', 'true');
+        }
+        lightbox.addEventListener('click', closeLightbox);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+
+</body>
+</html>

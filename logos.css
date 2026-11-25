@@ -1,0 +1,217 @@
+/* Logo page: uses the same palette and fonts as style.css
+   Dark: #050C0F | Cream: #ECE6D5 | Tan: #D5CAA7 */
+
+.logo-page{
+    font-family: 'Montserrat', sans-serif;
+    padding: 2em 0 0;
+}
+
+/* Intro text under the hero */
+.logo-intro{
+    text-align: center;
+    padding: 0 1.5em 1em;
+}
+.logo-intro .back-link{
+    display: inline-block;
+    color: inherit;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.2s ease;
+}
+.logo-intro .back-link:hover{
+    transform: translateX(-4px);
+}
+
+/* Dark rounded box with tan border (same look as "My Works") */
+.logo-section{
+    background: #050C0F;
+    border: 0.5vw solid #D5CAA7;
+    border-radius: 2em;
+    margin: 4.5vw 5vw 0;
+    padding: 0 3vw 4vh;
+}
+.logo-tab{
+    display: table;
+    margin: 0 auto -1em;
+    padding: 1.5vh 3em;
+    background: #050C0F;
+    color: #ECE6D5;
+    border: 0.5vw solid #D5CAA7;
+    border-radius: 1em;
+    font-weight: 500;
+    font-size: large;
+    transform: translateY(-50%);
+}
+
+/* Logo grid */
+.logo-grid{
+    --gap: 3vw;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;   /* centres the last, shorter row */
+    gap: 4vh var(--gap);
+    padding-top: 2vh;
+}
+.logo-card{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3em;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: #ECE6D5;
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    cursor: pointer;
+    flex: 0 0 calc((100% - 3 * var(--gap)) / 4);   /* 4 per row */
+}
+.logo-tile{
+    display: block;
+    width: 100%;
+    padding: 5px;            /* thickness of the cream frame around the logo */
+    box-sizing: border-box;
+    background: #ECE6D5;
+    border: 2px solid #D5CAA7;
+    border-radius: 1.5em;
+    transition: ease-in-out 0.2s;   /* same as the header links */
+}
+.logo-tile img{
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1em;
+}
+.logo-card:hover .logo-tile,
+.logo-card:focus-visible .logo-tile{
+    transform: translateY(-5px);
+}
+.logo-card:focus-visible{
+    outline: 3px solid #D5CAA7;
+    outline-offset: 6px;
+    border-radius: 1.5em;
+}
+.logo-name{
+    margin-top: 0.8em;
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+.logo-meta{
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+/* Contact block */
+.logo-contact{
+    text-align: center;
+    padding: 4vw 1.5em 4vw;
+}
+.logo-contact-title{
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin-bottom: 0.3em;
+}
+.logo-contact p{
+    margin: 0 auto;
+}
+.logo-contact .contact-btn{
+    display: inline-block;
+    margin-top: 1.5em;
+    padding: 0.8em 2em;
+    background: #050C0F;
+    color: #ECE6D5;
+    border: 3px solid #D5CAA7;
+    border-radius: 1em;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.logo-contact .contact-btn:hover{
+    transform: translateY(-3px);
+    opacity: 0.85;
+}
+
+/* Enlarged logo viewer */
+.lightbox{
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 2em;
+    background: rgba(5, 12, 15, 0.92);
+    cursor: zoom-out;
+}
+.lightbox.show{
+    display: flex;
+}
+.lightbox img{
+    max-width: min(90vw, 700px);
+    max-height: 85vh;
+    object-fit: contain;
+}
+.lightbox-close{
+    position: absolute;
+    top: 0.4em;
+    right: 0.6em;
+    background: none;
+    border: 0;
+    color: #ECE6D5;
+    font-size: 3rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* Small screens */
+@media (max-width: 650px){
+    .logo-section{
+        margin: 12vw 5vw 0;
+        padding: 0 5vw 3vh;
+        border-width: 6px;
+    }
+    .logo-tab{
+        border-width: 6px;
+        padding: 1.2vh 2em;
+    }
+    .logo-grid{
+        --gap: 5vw;
+    }
+    .logo-card{
+        flex: 0 0 calc((100% - var(--gap)) / 2);   /* 2 per row */
+    }
+    .logo-tile{
+        padding: 6px;
+        border-width: 3px;
+        border-radius: 1em;
+    }
+    .logo-tile img{ border-radius: 0.6em; }
+    .logo-name{ font-size: 0.82rem; }
+    .logo-meta{ font-size: 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .logo-tile, .logo-tile img, .logo-intro .back-link, .logo-contact .contact-btn{
+        transition: none;
+    }
+}
+
+/* Current page in the nav bar keeps the hover look (underline + lift) */
+#L1.active, #L2.active, #L3.active, #L4.active{
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 10px;
+    transform: translateY(-5px);
+}
+
+/* Keep nav labels on one line on narrow desktop/tablet widths */
+@media (min-width: 651px) and (max-width: 900px){
+    nav{
+        padding-left: 1em;
+        padding-right: 1em;
+    }
+    .menu li{
+        font-size: 0.82rem;
+    }
+}
