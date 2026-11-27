@@ -1,0 +1,126 @@
+/* Brand guidelines page: project rows (text left, slide grid right)
+   Uses the same palette as the rest of the site.
+   Dark: #050C0F | Cream: #ECE6D5 | Tan: #D5CAA7 */
+
+.brand-page{
+    font-family: 'Montserrat', sans-serif;
+    padding-top: 2.5rem;
+}
+
+/* The dark rounded box (same look as the other pages) */
+.brand-page .logo-section{
+    padding: 0 3vw;
+    margin-bottom: 4.5vw;
+}
+
+/* One project = text column + slide grid */
+.brand-project{
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr);
+    gap: 2.2rem;
+    align-items: center;
+    padding: 3.5rem 0;
+    color: #ECE6D5;
+}
+.brand-section .brand-project:first-of-type{
+    padding-top: 2.5rem;
+}
+
+.brand-title{
+    margin: 0 0 1.1rem;
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+.brand-label{
+    margin: 1rem 0 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+.brand-text p{
+    margin: 0;
+    max-width: 34em;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    opacity: 0.92;
+}
+
+/* Thin tan line between projects */
+.brand-divider{
+    margin: 0;
+    border: 0;
+    border-top: 1px solid rgba(213, 202, 167, 0.55);
+}
+
+/* Slide grid: 3 across, tight gaps */
+.brand-gallery{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+}
+.brand-thumb{
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+    transition: ease-in-out 0.2s;   /* same feel as the header links */
+}
+.brand-thumb img{
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.brand-thumb:hover,
+.brand-thumb:focus-visible{
+    transform: translateY(-3px);
+}
+.brand-thumb:focus-visible{
+    outline: 3px solid #D5CAA7;
+    outline-offset: 2px;
+}
+
+/* Slide viewer: bigger images and previous / next arrows */
+.lightbox img{
+    max-width: min(92vw, 1100px);
+}
+.lightbox-nav{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0 0.4em 0.15em;
+    background: none;
+    border: 0;
+    color: #ECE6D5;
+    font-size: 4rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: opacity 0.2s ease-in-out;
+}
+.lightbox-nav:hover{ opacity: 0.6; }
+.lightbox-prev{ left: 0.2em; }
+.lightbox-next{ right: 0.2em; }
+
+/* Tablet and phone: text on top, slides underneath */
+@media (max-width: 820px){
+    .brand-project{
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.6rem;
+        padding: 2.5rem 0;
+    }
+    .brand-section .brand-project:first-of-type{
+        padding-top: 2rem;
+    }
+}
+@media (max-width: 650px){
+    .brand-page .logo-section{
+        padding: 0 5vw;
+    }
+    .brand-gallery{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .lightbox-nav{ font-size: 3rem; }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .brand-thumb, .lightbox-nav{ transition: none; }
+}

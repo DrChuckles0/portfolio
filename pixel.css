@@ -1,0 +1,345 @@
+/* ==========================================================
+   PIXEL STYLE: notched corners + stepped "sprite" hover + pixel underline
+   Load this LAST on every page (after style.css, logos.css, brand.css).
+   Dark: #050C0F | Cream: #ECE6D5 | Tan: #D5CAA7
+   ========================================================== */
+
+/* One "pixel" = the size of each corner step.
+   Bigger number = chunkier corners. */
+:root{
+    --pixel: 6px;        /* big boxes, tabs, avatar */
+    --pixel-s: 4px;      /* small things: logo cards, buttons */
+    --pixel-edge-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='8' viewBox='0 0 64 8' shape-rendering='crispEdges'%3E%3C!-- Left end: pixel at x=0 missing, x=4 shifted up, x=8 missing --%3E%3Crect x='4' y='0' width='4' height='4' fill='%23D5CAA7'/%3E%3Crect x='12' y='4' width='4' height='4' fill='%23D5CAA7'/%3E%3C!-- Straight middle line with one small missing pixel at x=28 --%3E%3Crect x='16' y='4' width='4' height='4' fill='%23D5CAA7'/%3E%3Crect x='20' y='4' width='4' height='4' fill='%23D5CAA7'/%3E%3Crect x='24' y='4' width='4' height='4' fill='%23D5CAA7'/%3E%3Crect x='32' y='4' width='4' height='4' fill='%23D5CAA7'/%3E%3Crect x='36' y='4' width='4' height='4' fill='%23D5CAA7'/%3E%3Crect x='40' y='4' width='4' height='4' fill='%23D5CAA7'/%3E%3Crect x='44' y='4' width='4' height='4' fill='%23D5CAA7'/%3E%3Crect x='48' y='4' width='4' height='4' fill='%23D5CAA7'/%3E%3C!-- Right end: x=52 missing, x=56 shifted up, x=60 missing --%3E%3Crect x='56' y='0' width='4' height='4' fill='%23D5CAA7'/%3E%3C/svg%3E");
+}
+@media (max-width: 650px){
+    :root{
+        --pixel: 4px;
+        --pixel-s: 3px;
+    }
+}
+
+/* ----------------------------------------------------------
+   1. NOTCHED PIXEL CORNERS
+   Each element draws its own frame with two pseudo-elements:
+   ::before = tan outline, ::after = dark (or cream) fill.
+   Both are cut into stairs with clip-path, so the border
+   follows the stepped corner instead of being rounded.
+   ---------------------------------------------------------- */
+.logo-section,
+.logo-tab,
+.logo-tile,
+.contact-btn,
+.info #basic-info,
+.info #skills,
+.info #works,
+.info #works .p4{
+    --c: var(--pixel);
+    --ring: #D5CAA7;
+    --fill: #050C0F;
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+    border-style: solid !important;
+    border-color: transparent !important;
+    border-width: var(--c) !important;
+    border-radius: 0 !important;
+}
+.logo-tile,
+.contact-btn{
+    --c: var(--pixel-s);
+}
+.logo-tile{
+    --fill: #ECE6D5;
+}
+
+.logo-section::before,
+.logo-tab::before,
+.logo-tile::before,
+.contact-btn::before,
+.info #basic-info::before,
+.info #skills::before,
+.info #works::before,
+.info #works .p4::before{
+    content: "";
+    position: absolute;
+    inset: calc(var(--c) * -1);
+    z-index: -1;
+    background: var(--ring);
+    pointer-events: none;
+    /* outer edge: two-step staircase on every corner */
+    clip-path: polygon(
+        0 calc(var(--c) * 2),
+        var(--c) calc(var(--c) * 2),
+        var(--c) var(--c),
+        calc(var(--c) * 2) var(--c),
+        calc(var(--c) * 2) 0,
+        calc(100% - var(--c) * 2) 0,
+        calc(100% - var(--c) * 2) var(--c),
+        calc(100% - var(--c)) var(--c),
+        calc(100% - var(--c)) calc(var(--c) * 2),
+        100% calc(var(--c) * 2),
+        100% calc(100% - var(--c) * 2),
+        calc(100% - var(--c)) calc(100% - var(--c) * 2),
+        calc(100% - var(--c)) calc(100% - var(--c)),
+        calc(100% - var(--c) * 2) calc(100% - var(--c)),
+        calc(100% - var(--c) * 2) 100%,
+        calc(var(--c) * 2) 100%,
+        calc(var(--c) * 2) calc(100% - var(--c)),
+        var(--c) calc(100% - var(--c)),
+        var(--c) calc(100% - var(--c) * 2),
+        0 calc(100% - var(--c) * 2)
+    );
+}
+.logo-section::after,
+.logo-tab::after,
+.logo-tile::after,
+.contact-btn::after,
+.info #basic-info::after,
+.info #skills::after,
+.info #works::after,
+.info #works .p4::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--fill);
+    pointer-events: none;
+    /* inner edge: one-step notch, so the outline keeps an even thickness */
+    clip-path: polygon(
+        0 var(--c),
+        var(--c) var(--c),
+        var(--c) 0,
+        calc(100% - var(--c)) 0,
+        calc(100% - var(--c)) var(--c),
+        100% var(--c),
+        100% calc(100% - var(--c)),
+        calc(100% - var(--c)) calc(100% - var(--c)),
+        calc(100% - var(--c)) 100%,
+        var(--c) 100%,
+        var(--c) calc(100% - var(--c)),
+        0 calc(100% - var(--c))
+    );
+}
+
+/* Pictures inside the logo cards: square corners to match */
+.logo-tile img{
+    border-radius: 0;
+}
+
+/* Avatar on the homepage (an <img>, so it uses one clip-path notch) */
+.info .info-details > img{
+    border-width: var(--pixel) !important;
+    border-radius: 0 !important;
+    clip-path: polygon(
+        0 var(--pixel),
+        var(--pixel) var(--pixel),
+        var(--pixel) 0,
+        calc(100% - var(--pixel)) 0,
+        calc(100% - var(--pixel)) var(--pixel),
+        100% var(--pixel),
+        100% calc(100% - var(--pixel)),
+        calc(100% - var(--pixel)) calc(100% - var(--pixel)),
+        calc(100% - var(--pixel)) 100%,
+        var(--pixel) 100%,
+        var(--pixel) calc(100% - var(--pixel)),
+        0 calc(100% - var(--pixel))
+    );
+}
+
+/* ----------------------------------------------------------
+   2. STEPPED HOVER ("block bump")
+   steps(3) makes the lift happen in 3 jumps, like sprite
+   frames, instead of sliding smoothly. 6px / 3 steps = 2px each.
+   ---------------------------------------------------------- */
+
+/* Logo cards */
+.logo-tile{
+    transition: transform 0.24s steps(3, end);
+}
+.logo-card:hover .logo-tile,
+.logo-card:focus-visible .logo-tile{
+    transform: translateY(-6px);
+}
+
+/* Brand guideline slides (smaller lift, 2 steps) */
+.brand-thumb{
+    transition: transform 0.2s steps(2, end);
+}
+.brand-thumb:hover,
+.brand-thumb:focus-visible{
+    transform: translateY(-4px);
+}
+
+/* Buttons */
+.contact-btn,
+.logo-contact .contact-btn{
+    transition: transform 0.2s steps(2, end);
+}
+.contact-btn:hover,
+.logo-contact .contact-btn:hover{
+    transform: translateY(-4px);
+    opacity: 1;
+}
+
+/* ----------------------------------------------------------
+   3. NAV: PIXEL UNDERLINE + GAME-COIN BOP (#L1 to #L4)
+   Hover (or keyboard focus) a link and the label AND its pixel
+   underline hop up and down together, in whole-pixel frames.
+   #L0 (Home) is left completely untouched.
+   ---------------------------------------------------------- */
+
+/* Keep Home (#L0) untouched */
+#L0,
+#L0:hover,
+#L0 a{
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+}
+
+#L1, #L2, #L3, #L4{
+    position: relative;
+    text-decoration: none !important;
+}
+
+#L1 a, #L2 a, #L3 a, #L4 a{
+    display: inline-block;
+    text-decoration: none;
+}
+
+/* Pixelated underline bar under #L1 to #L4 */
+#L1::after, #L2::after, #L3::after, #L4::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -10px;
+    height: 8px;
+    background-image: var(--pixel-edge-line);
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: 100% 8px;
+    image-rendering: pixelated;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.16s steps(2, end);
+}
+
+/* Underline shows on hover, keyboard focus, and for the page you are on */
+#L1:hover::after, #L2:hover::after, #L3:hover::after, #L4:hover::after,
+#L1:focus-within::after, #L2:focus-within::after, #L3:focus-within::after, #L4:focus-within::after,
+#L1.active::after, #L2.active::after, #L3.active::after, #L4.active::after{
+    opacity: 1;
+}
+
+/* The page you are on stays raised. It uses the separate "translate"
+   property so the bop below can still animate on top of it. */
+#L1.active, #L2.active, #L3.active, #L4.active{
+    transform: none;
+    translate: 0 -6px;
+}
+
+/* The coin bop: 6 frames, 2px apart, 1.2s per loop (0.2s per frame).
+   steps(1, end) = hold each frame, then jump to the next one. */
+@keyframes pixel-coin-bop{
+    0%      { transform: translateY(0); }
+    16.66%  { transform: translateY(-2px); }
+    33.33%  { transform: translateY(-4px); }
+    50%     { transform: translateY(-6px); }
+    66.66%  { transform: translateY(-4px); }
+    83.33%  { transform: translateY(-2px); }
+    100%    { transform: translateY(0); }
+}
+
+/* Mouse users: the looping bop */
+@media (hover: hover) and (prefers-reduced-motion: no-preference){
+    #L1:hover, #L2:hover, #L3:hover, #L4:hover,
+    #L1:focus-within, #L2:focus-within, #L3:focus-within, #L4:focus-within{
+        animation: pixel-coin-bop 1.2s steps(1, end) infinite;
+    }
+}
+
+/* Touch screens, or people who asked their device for less motion:
+   a single still lift instead of the looping bop. */
+@media (hover: none), (prefers-reduced-motion: reduce){
+    #L1:hover, #L2:hover, #L3:hover, #L4:hover,
+    #L1:focus-within, #L2:focus-within, #L3:focus-within, #L4:focus-within{
+        animation: none;
+        transform: translateY(-4px);
+    }
+}
+
+/* ----------------------------------------------------------
+   4. PIXELATED HERO EDGE
+   The big curved bottom of the header becomes a pixel
+   dissolve: stepped corners plus a ragged row of pixels
+   that fade out, with a few "out of place" blocks.
+   ---------------------------------------------------------- */
+:root{
+    --hp: 12px;          /* size of one hero pixel (bigger = chunkier) */
+}
+@media (max-width: 650px){
+    :root{ --hp: 8px; }
+}
+
+.wrap{
+    position: relative;
+    border-radius: 0;
+    /* dark body stops 3 pixels early; the dissolve strip finishes the edge */
+    background: linear-gradient(#050C0F, #050C0F) top left / 100% calc(100% - var(--hp) * 3) no-repeat;
+    margin-bottom: calc(var(--hp) * 3);
+}
+
+/* ragged, fading row of pixels along the bottom */
+.wrap::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--hp) * -1);
+height: calc(var(--hp) * 4);
+    z-index: 1;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='768'%20height='72'%20viewBox='0%200%20768%2072'%20shape-rendering='crispEdges'%3E%3Cpath%20fill='%23050C0F'%20d='M0%200h132v12h-132zM156%200h36v12h-36zM204%200h72v12h-72zM288%200h36v12h-36zM336%200h312v12h-312zM660%200h48v12h-48zM720%200h48v12h-48zM0%2012h36v12h-36zM48%2012h12v12h-12zM72%2012h24v12h-24zM108%2012h24v12h-24zM156%2012h36v12h-36zM216%2012h228v12h-228zM456%2012h12v12h-12zM480%2012h48v12h-48zM540%2012h48v12h-48zM600%2012h72v12h-72zM684%2012h84v12h-84zM0%2024h24v12h-24zM48%2024h12v12h-12zM84%2024h12v12h-12zM108%2024h12v12h-12zM144%2024h12v12h-12zM192%2024h36v12h-36zM240%2024h84v12h-84zM348%2024h24v12h-24zM384%2024h12v12h-12zM420%2024h24v12h-24zM456%2024h12v12h-12zM480%2024h24v12h-24zM516%2024h12v12h-12zM540%2024h36v12h-36zM600%2024h12v12h-12zM636%2024h36v12h-36zM684%2024h36v12h-36zM12%2036h12v12h-12zM84%2036h12v12h-12zM132%2036h12v12h-12zM168%2036h24v12h-24zM216%2036h12v12h-12zM240%2036h12v12h-12zM264%2036h12v12h-12zM312%2036h12v12h-12zM348%2036h12v12h-12zM396%2036h12v12h-12zM456%2036h36v12h-36zM516%2036h12v12h-12zM540%2036h12v12h-12zM564%2036h12v12h-12zM660%2036h12v12h-12zM756%2036h12v12h-12zM24%2048h12v12h-12zM168%2048h12v12h-12zM216%2048h12v12h-12zM432%2048h24v12h-24zM504%2048h12v12h-12zM612%2048h24v12h-24zM168%2060h12v12h-12zM276%2060h12v12h-12z'/%3E%3C/svg%3E") repeat-x 0 0 / calc(var(--hp) * 64) calc(var(--hp) * 6);
+}
+
+/* stepped corners (page-coloured blocks that cut the corners away) */
+.wrap::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--hp) * -3);
+    height: calc(var(--hp) * 10);
+    z-index: 2;
+    pointer-events: none;
+    background:
+        url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='84'%20height='120'%20viewBox='0%200%2084%20120'%20shape-rendering='crispEdges'%3E%3Cpath%20fill='%23ECE6D5'%20d='M0%2024h12v12h-12zM0%2048h24v12h-24zM0%2060h36v12h-36zM0%2072h48v12h-48zM0%2084h48v12h-48zM0%2096h48v12h-48zM0%20108h48v12h-48z'/%3E%3C/svg%3E") left top / calc(var(--hp) * 7) calc(var(--hp) * 10) no-repeat,
+        url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='84'%20height='120'%20viewBox='0%200%2084%20120'%20shape-rendering='crispEdges'%3E%3Cpath%20fill='%23ECE6D5'%20d='M72%2036h12v12h-12zM72%2048h12v12h-12zM48%2060h36v12h-36zM36%2072h48v12h-48zM36%2084h48v12h-48zM36%2096h48v12h-48zM36%20108h48v12h-48z'/%3E%3C/svg%3E") right top / calc(var(--hp) * 7) calc(var(--hp) * 10) no-repeat;
+}
+
+/* give the hero text the same breathing room as before the dissolve edge */
+.wrap main{
+    padding-bottom: calc(var(--hp) * 3);
+}
+
+/* ----------------------------------------------------------
+   Reduced motion: switch off the smooth fades and stepped
+   transitions. (The nav bop is handled in section 3 above.)
+   If you cannot see the nav bop on your own computer, this
+   setting is probably on for your device: Windows "Animation
+   effects", Mac "Reduce motion". Turn it off to preview.
+   ---------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce){
+    #L1::after, #L2::after, #L3::after, #L4::after,
+    .logo-tile, .brand-thumb, .contact-btn{
+        transition: none;
+    }
+}
+
+/* FORCE the coin bop, even if the device has "reduce motion" turned on */
+#L1:hover, #L2:hover, #L3:hover, #L4:hover,
+#L1:focus-within, #L2:focus-within, #L3:focus-within, #L4:focus-within{
+    animation: pixel-coin-bop 1.2s steps(1, end) infinite !important;
+}
+

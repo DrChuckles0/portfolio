@@ -282,7 +282,7 @@ nav {
     }
 }
 
-#L1, #L2, #L3, #L4{
+/* #L1, #L2, #L3, #L4{
     transition: ease-in-out 0.2s;
     &:hover{
         text-decoration: underline;
@@ -290,7 +290,7 @@ nav {
         text-underline-offset: 10px;
         transform: translateY(-5px);
     }
-}
+} */
 
 @media (max-width:650px ) {
     .hide-desktop{
